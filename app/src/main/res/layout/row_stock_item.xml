@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/colorBackground"
+    android:orientation="horizontal"
+    android:paddingVertical="4dp"
+    android:weightSum="5"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        tools:text="Shampoo"
+        android:id="@+id/tvName"
+        android:textAppearance="@style/tbl_body" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        tools:text="10"
+        android:id="@+id/tvQty"
+        android:textAppearance="@style/tbl_body" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        tools:text="200"
+        android:id="@+id/tvSale"
+        android:textAlignment="textEnd"
+        android:textAppearance="@style/tbl_body" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        tools:text="20,000"
+        android:id="@+id/tvPurchase"
+        android:textAlignment="textEnd"
+        android:textAppearance="@style/tbl_body" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        tools:text="10"
+        android:textAlignment="textEnd"
+        android:id="@+id/tvLow"
+        android:textAppearance="@style/tbl_body" />
+
+</LinearLayout>

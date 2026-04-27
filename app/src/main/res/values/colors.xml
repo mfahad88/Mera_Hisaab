@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="colorPrimary">#2E86C1</color> <!-- Blue header / highlights -->
+    <color name="colorPrimaryDark">#1B4F72</color> <!-- Darker blue for status bar -->
+    <color name="colorAccent">#28B463</color> <!-- Green highlights (profit, positive values) -->
+
+    <!-- Backgrounds -->
+    <color name="colorBackground">#FFFFFF</color> <!-- White background -->
+    <color name="colorCardBackground">#F4F6F7</color> <!-- Light grey card background -->
+    <color name="colorDivider">#D5DBDB</color> <!-- Divider lines -->
+
+    <!-- Text Colors -->
+    <color name="colorTextPrimary">#000000</color> <!-- Black text -->
+    <color name="colorTextSecondary">#566573</color> <!-- Grey secondary text -->
+    <color name="colorTextHighlight">#E74C3C</color> <!-- Red for expenses / negative values -->
+
+    <!-- Dashboard Metrics -->
+    <color name="colorSale">#3498DB</color> <!-- Blue for sales -->
+    <color name="colorUdhar">#F39C12</color> <!-- Orange for credit (Udhar) -->
+    <color name="colorPurchase">#8E44AD</color> <!-- Purple for purchases -->
+    <color name="colorExpense">#C0392B</color> <!-- Dark red for expenses -->
+    <color name="colorProfit">#27AE60</color>
+
+</resources>

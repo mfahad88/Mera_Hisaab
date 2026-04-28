@@ -10,16 +10,16 @@ import com.example.merahisaab.Utils.GlobalHelper
 import com.example.merahisaab.dailysale.DailySaleFragment
 import com.example.merahisaab.databinding.ActivityMainBinding
 import com.example.merahisaab.stock.StockFragment
-import com.example.merahisaab.viewmodel.MainViewModel
+import com.example.merahisaab.viewmodel.KiryanaViewModel
 
 class MainActivity : AppCompatActivity() {
     lateinit var binding: ActivityMainBinding
-    lateinit var viewModel: MainViewModel
+    lateinit var viewModel: KiryanaViewModel
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         binding= ActivityMainBinding.inflate(layoutInflater)
-        viewModel= ViewModelProvider(this).get(MainViewModel::class.java)
+        viewModel= ViewModelProvider(this).get(KiryanaViewModel::class.java)
         setContentView(binding.root)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())

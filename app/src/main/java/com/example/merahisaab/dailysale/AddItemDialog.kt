@@ -10,12 +10,11 @@ import android.widget.ArrayAdapter
 import androidx.fragment.app.Fragment
 import com.example.merahisaab.Utils.GlobalHelper
 import com.example.merahisaab.databinding.DialogAddItemBinding
-import com.example.merahisaab.model.Sales
-import com.example.merahisaab.viewmodel.MainViewModel
+import com.example.merahisaab.viewmodel.KiryanaViewModel
 
 class AddItemDialog(
     private val fragment: Fragment,
-    private val mainViewModel: MainViewModel
+    private val mainViewModel: KiryanaViewModel
 ) {
 
     private lateinit var dialog: Dialog

@@ -19,8 +19,7 @@ import com.example.merahisaab.R
 import com.example.merahisaab.Utils.GlobalHelper
 import com.example.merahisaab.databinding.DialogAddItemBinding
 import com.example.merahisaab.databinding.FragmentDailySaleBinding
-import com.example.merahisaab.model.Sales
-import com.example.merahisaab.viewmodel.MainViewModel
+import com.example.merahisaab.viewmodel.KiryanaViewModel
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Date
@@ -34,7 +33,7 @@ import java.util.Locale
 class DailySaleFragment : Fragment() {
 
     private lateinit var binding: FragmentDailySaleBinding
-    private lateinit var mainViewModel: MainViewModel
+    private lateinit var mainViewModel: KiryanaViewModel
     private lateinit var adapter: SalesAdapter
     private lateinit var currentDate:String
     override fun onCreateView(

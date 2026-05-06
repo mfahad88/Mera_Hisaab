@@ -5,11 +5,12 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.merahisaab.databinding.RowSaleItemBinding
 import com.example.merahisaab.model.Sales
+import com.example.merahisaab.model.Stock
 
 class SalesAdapter : RecyclerView.Adapter<SalesAdapter.ItemViewHolder>() {
 
     private val items = mutableListOf<Sales>()
-
+    private var product = mutableListOf<Stock>()
     // ViewHolder
     inner class ItemViewHolder(
         private val binding: RowSaleItemBinding
@@ -17,8 +18,8 @@ class SalesAdapter : RecyclerView.Adapter<SalesAdapter.ItemViewHolder>() {
 
         fun bind(item: Sales) {
             binding.apply {
-                tvItem.text = item.name
-                tvQty.text = item.qty.toString()
+                tvItem.text = product.filter { it.id==item.productId }.map { it.productName }.first()
+                tvQty.text = item.quantity.toString()
                 tvRate.text = item.rate.toString()
                 tvTotal.text = item.total.toString()
             }
@@ -43,9 +44,13 @@ class SalesAdapter : RecyclerView.Adapter<SalesAdapter.ItemViewHolder>() {
     override fun getItemCount(): Int = items.size
 
     // Submit list
-    fun submitList(newList: List<Sales>) {
+    fun submitList(newList: List<Sales>, productMap: List<Stock>) {
         items.clear()
+        product.clear()
         items.addAll(newList)
+        product.addAll(productMap)
         notifyDataSetChanged()
     }
+
+
 }

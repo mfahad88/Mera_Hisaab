@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
+//    alias(libs.plugins.realm.kotlin)
 }
 
 android {
@@ -38,7 +39,7 @@ android {
 }
 
 dependencies {
-
+//    implementation("io.realm.kotlin:library-base:1.13.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)

@@ -1,7 +1,6 @@
 package com.example.merahisaab.dailysale
 
 import android.app.Dialog
-import android.content.Context
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -11,11 +10,12 @@ import androidx.fragment.app.Fragment
 import com.example.merahisaab.Utils.GlobalHelper
 import com.example.merahisaab.databinding.DialogAddItemBinding
 import com.example.merahisaab.model.Sales
-import com.example.merahisaab.viewmodel.MainViewModel
+import com.example.merahisaab.viewmodel.KiryanaViewModel
 
 class AddItemDialog(
     private val fragment: Fragment,
-    private val mainViewModel: MainViewModel
+    val currentDate: String,
+    private val mainViewModel: KiryanaViewModel
 ) {
 
     private lateinit var dialog: Dialog
@@ -48,7 +48,7 @@ class AddItemDialog(
 
     private fun setupUI() {
         var selectedItem = ""
-
+        mainViewModel.loadStocks()
         binding.apply {
 
             // Spinner selection
@@ -76,16 +76,33 @@ class AddItemDialog(
 
                 if (selectedItem.isNotEmpty() && qtyValue.isNotEmpty()) {
 
-                    val selectedSales = mainViewModel.getItems().value
-                        ?.firstOrNull { it.name.equals(selectedItem, true) }
+                    val selectedSales = mainViewModel.stocks.value
+                        ?.firstOrNull { it.productName.equals(selectedItem, true) }
 
-                    val sales = Sales(
+                    mainViewModel.addSale(
+                        Sales(
+                            productId = selectedSales?.id?:0,
+                            quantity = qtyValue.toDouble(),
+                            creditId = null,
+                            date = currentDate,
+                            rate = selectedSales?.salePrice?:0.0,
+                            isCredit = false,
+                            total = qtyValue.toDouble().times(selectedSales?.salePrice?:1.0)
+                        )
+                    )
+                   /* val sales = Transaction(
                         selectedItem,
                         qtyValue.toInt(),
                         selectedSales?.salePrice ?: 0.0
                     )
 
-                    mainViewModel.addSales(sales)
+                    mainViewModel.saveTransaction(Transaction(
+                        0,
+                        "SALES",
+                        selectedSales?.id,
+                        qtyValue.toDouble(),
+
+                    ))*/
                     dialog.dismiss()
 
                 } else {
@@ -103,15 +120,9 @@ class AddItemDialog(
     }
 
     private fun observeData() {
-        mainViewModel.getItems().observe(fragment.viewLifecycleOwner) { list ->
-
-            val adapter = ArrayAdapter(
-                fragment.requireContext(),
-                android.R.layout.simple_list_item_1,
-                list.map { it.name }
-            )
-
-            binding.item.setAdapter(adapter)
+        mainViewModel.stocks.observe (fragment.viewLifecycleOwner){list->
+            val adapter = ArrayAdapter(fragment.requireContext(),android.R.layout.simple_list_item_1,list.map { it.productName })
+            binding.item.adapter=adapter
         }
     }
 

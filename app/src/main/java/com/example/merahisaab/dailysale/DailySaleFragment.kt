@@ -1,28 +1,17 @@
 package com.example.merahisaab.dailysale
 
-import android.app.Dialog
 import android.icu.text.SimpleDateFormat
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
-import android.widget.Toast
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.merahisaab.MainActivity
 
-import com.example.merahisaab.R
 import com.example.merahisaab.Utils.GlobalHelper
-import com.example.merahisaab.databinding.DialogAddItemBinding
 import com.example.merahisaab.databinding.FragmentDailySaleBinding
-import com.example.merahisaab.model.Sales
-import com.example.merahisaab.viewmodel.MainViewModel
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
+import com.example.merahisaab.viewmodel.KiryanaViewModel
 import java.util.Date
 import java.util.Locale
 
@@ -34,7 +23,7 @@ import java.util.Locale
 class DailySaleFragment : Fragment() {
 
     private lateinit var binding: FragmentDailySaleBinding
-    private lateinit var mainViewModel: MainViewModel
+    private lateinit var viewModel: KiryanaViewModel
     private lateinit var adapter: SalesAdapter
     private lateinit var currentDate:String
     override fun onCreateView(
@@ -55,10 +44,12 @@ class DailySaleFragment : Fragment() {
 
     // ✅ Initialize ViewModel & Adapter
     private fun init() {
-        mainViewModel = (requireActivity() as MainActivity).viewModel
+        viewModel = (requireActivity() as MainActivity).viewModel
         adapter = SalesAdapter()
         currentDate()
         binding.tvDate.text=currentDate
+        viewModel.loadSales()
+        viewModel.loadStocks()
     }
 
     private fun currentDate(){
@@ -95,18 +86,19 @@ class DailySaleFragment : Fragment() {
             }
 
             btnAdd.setOnClickListener {
-                AddItemDialog(this@DailySaleFragment, mainViewModel).show()
+                AddItemDialog(this@DailySaleFragment,currentDate, viewModel).show()
             }
         }
     }
 
     // ✅ LiveData Observers
     private fun observeData() {
-        mainViewModel.getSales().observe(viewLifecycleOwner) { salesList ->
 
-            val totalSales = salesList.sumOf { it.total }
-
-            adapter.submitList(salesList)
+        viewModel.sales.observe(viewLifecycleOwner) { salesList ->
+            val productList = viewModel.stocks.value
+            val list=salesList.filter { it.isCredit==false && it.date.equals(currentDate) }
+            val totalSales=list.sumOf { it.rate.times(it.quantity) }
+            adapter.submitList(list, productList?:emptyList())
             binding.tvTotalSales.text = totalSales.toString()
         }
     }

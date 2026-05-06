@@ -29,15 +29,15 @@
             app:cardCornerRadius="7dp">
 
             <Spinner
+                android:id="@+id/item"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:spinnerMode="dropdown"
                 android:background="@null"
-                android:textAppearance="@style/tbl_body"
+                android:completionThreshold="1"
                 android:paddingHorizontal="7dp"
-                tools:text="test"
-                android:id="@+id/item"
-                android:completionThreshold="1"/>
+                android:spinnerMode="dropdown"
+                android:textAppearance="@style/tbl_body"
+                tools:text="test" />
         </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>

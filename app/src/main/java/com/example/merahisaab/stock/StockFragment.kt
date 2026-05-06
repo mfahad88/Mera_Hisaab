@@ -9,12 +9,8 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.merahisaab.MainActivity
 import com.example.merahisaab.R
 import com.example.merahisaab.databinding.FragmentStockBinding
-import com.example.merahisaab.viewmodel.MainViewModel
+import com.example.merahisaab.viewmodel.KiryanaViewModel
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
 
 /**
  * A simple [Fragment] subclass.
@@ -23,7 +19,7 @@ private const val ARG_PARAM2 = "param2"
  */
 class StockFragment : Fragment() {
     lateinit var binding: FragmentStockBinding
-    lateinit var mainViewModel: MainViewModel
+    lateinit var mainViewModel: KiryanaViewModel
     lateinit var stockAdapter: StockAdapter
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,9 +33,9 @@ class StockFragment : Fragment() {
     }
 
     private fun setupObserve() {
-        mainViewModel.getItems().observe(viewLifecycleOwner){
+       /* mainViewModel.getItems().observe(viewLifecycleOwner){
             stockAdapter.submitList(it)
-        }
+        }*/
     }
 
     private fun init() {

@@ -53,7 +53,7 @@ class DailySaleFragment : Fragment() {
     }
 
     private fun currentDate(){
-        val sdf = SimpleDateFormat("dd-MM-yyyy", Locale.getDefault())
+        val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
         this.currentDate = sdf.format(Date())
 
     }
@@ -78,10 +78,12 @@ class DailySaleFragment : Fragment() {
                 GlobalHelper.showDatePicker(
                     requireContext(),
                     maxDate = System.currentTimeMillis(),
-                    format = "dd-MM-yyyy"
+                    format = "yyyy-MM-dd"
                 ) {
                     currentDate = it
                     binding.tvDate.text = it
+                    viewModel.loadSales()
+                    viewModel.loadStocks()
                 }
             }
 

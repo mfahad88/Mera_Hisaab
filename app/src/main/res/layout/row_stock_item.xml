@@ -28,6 +28,14 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        tools:text="10"
+        android:id="@+id/tvUnit"
+        android:textAppearance="@style/tbl_body" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
         tools:text="200"
         android:id="@+id/tvSale"
         android:textAlignment="textEnd"
@@ -42,13 +50,6 @@
         android:textAlignment="textEnd"
         android:textAppearance="@style/tbl_body" />
 
-    <TextView
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        tools:text="10"
-        android:textAlignment="textEnd"
-        android:id="@+id/tvLow"
-        android:textAppearance="@style/tbl_body" />
+
 
 </LinearLayout>

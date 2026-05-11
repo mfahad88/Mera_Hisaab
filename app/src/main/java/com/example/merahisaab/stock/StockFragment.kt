@@ -19,7 +19,7 @@ import com.example.merahisaab.viewmodel.KiryanaViewModel
  */
 class StockFragment : Fragment() {
     lateinit var binding: FragmentStockBinding
-    lateinit var mainViewModel: KiryanaViewModel
+    lateinit var viewModel: KiryanaViewModel
     lateinit var stockAdapter: StockAdapter
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -28,19 +28,21 @@ class StockFragment : Fragment() {
         // Inflate the layout for this fragment
         binding = FragmentStockBinding.inflate(inflater,container,false)
         init()
-        setupObserve()
+        setupObserver()
+        viewModel.loadStocks()
         return binding.root
     }
 
-    private fun setupObserve() {
-       /* mainViewModel.getItems().observe(viewLifecycleOwner){
-            stockAdapter.submitList(it)
-        }*/
+    private fun setupObserver() {
+        viewModel.stocks.observe(viewLifecycleOwner){list->
+            stockAdapter.submitList(list)
+        }
     }
 
     private fun init() {
-        mainViewModel = (requireActivity() as MainActivity).viewModel
+        viewModel = (requireActivity() as MainActivity).viewModel
         stockAdapter = StockAdapter()
+
         binding.recyclerViewStock.apply {
             adapter= stockAdapter
             layoutManager = LinearLayoutManager(requireContext(), LinearLayoutManager.VERTICAL,false)

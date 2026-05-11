@@ -386,7 +386,7 @@ class KiryanaDbHelper(context: Context) :
             val rows = db.delete(TABLE_SALES, "id=?", arrayOf(id.toString()))
 
             db.execSQL(
-                "UPDATE $TABLE_STOCK SET quantity = quantity + ? WHERE id = ?",
+                " $TABLE_STOCK SET quantity = quantity + ? WHERE id = ?",
                 arrayOf(old.quantity, old.productId)
             )
 

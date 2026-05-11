@@ -12,6 +12,7 @@ import com.example.merahisaab.dailysale.DailySaleFragment
 import com.example.merahisaab.databinding.ActivityMainBinding
 import com.example.merahisaab.model.Purchase
 import com.example.merahisaab.model.Sales
+import com.example.merahisaab.purchase.PurchaseFragment
 import com.example.merahisaab.stock.StockFragment
 import com.example.merahisaab.viewmodel.KiryanaViewModel
 import com.example.merahisaab.viewmodel.MainViewModelFactory
@@ -42,7 +43,9 @@ class MainActivity : AppCompatActivity() {
             stock.setOnClickListener{
                 GlobalHelper.replace(this@MainActivity,fragmentContainer.id, StockFragment())
             }
-
+            purchase.setOnClickListener {
+                GlobalHelper.replace(this@MainActivity,fragmentContainer.id, PurchaseFragment())
+            }
         }
     }
 }

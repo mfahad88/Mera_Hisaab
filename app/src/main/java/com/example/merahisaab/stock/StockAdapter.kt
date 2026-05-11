@@ -5,31 +5,32 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.merahisaab.databinding.RowStockItemBinding
+import com.example.merahisaab.model.Stock
 
 
 class StockAdapter : RecyclerView.Adapter<StockAdapter.ItemViewHolder>() {
 
-//    private val items = mutableListOf<Item>()
+    private val items = mutableListOf<Stock>()
 
     // ViewHolder
     inner class ItemViewHolder(
         private val binding: RowStockItemBinding
     ) : RecyclerView.ViewHolder(binding.root) {
 
-//        fun bind(item: Item) {
-//            binding.apply {
-//                tvName.text = item.name
-//                tvQty.text = item.stock.toString()
-//                tvSale.text = item.salePrice.toString()
-//                tvPurchase.text = item.purchasePrice.toString()
-//                tvLow.text = item.lowStockAlert.toString()
-//                if(item.stock.compareTo(item.lowStockAlert)<=0){
-//                    root.setBackgroundColor(Color.RED)
-//                }else{
-//                    root.setBackgroundColor(Color.WHITE)
-//                }
-//            }
-//        }
+        fun bind(item: Stock) {
+            binding.apply {
+                tvName.text = item.productName
+                tvQty.text = "${item.quantity}"
+                tvUnit.text = item.unit
+                tvSale.text = item.salePrice.toString()
+                tvPurchase.text = item.purchasePrice.toString()
+                if(item.quantity.compareTo(5.0)<=0){
+                    root.setBackgroundColor(Color.RED)
+                }else{
+                    root.setBackgroundColor(Color.WHITE)
+                }
+            }
+        }
     }
 
     // Create ViewHolder
@@ -44,15 +45,15 @@ class StockAdapter : RecyclerView.Adapter<StockAdapter.ItemViewHolder>() {
 
     // Bind ViewHolder
     override fun onBindViewHolder(holder: ItemViewHolder, position: Int) {
-//        holder.bind(items[position])
+        holder.bind(items[position])
     }
 
-    override fun getItemCount(): Int = 0
+    override fun getItemCount(): Int = items.size
 
     // Submit list
-//    fun submitList(newList: List<Item>) {
-//        items.clear()
-//        items.addAll(newList)
-//        notifyDataSetChanged()
-//    }
+    fun submitList(newList: List<Stock>) {
+        items.clear()
+        items.addAll(newList)
+        notifyDataSetChanged()
+    }
 }

@@ -90,20 +90,7 @@ class AddItemDialog(
                             total = qtyValue.toDouble().times(selectedSales?.salePrice?:1.0)
                         )
                     )
-                   /* val sales = Transaction(
-                        selectedItem,
-                        qtyValue.toInt(),
-                        selectedSales?.salePrice ?: 0.0
-                    )
-
-                    mainViewModel.saveTransaction(Transaction(
-                        0,
-                        "SALES",
-                        selectedSales?.id,
-                        qtyValue.toDouble(),
-
-                    ))*/
-                    dialog.dismiss()
+                    dismiss()
 
                 } else {
                     GlobalHelper.showAlert(
@@ -128,6 +115,7 @@ class AddItemDialog(
 
     fun dismiss() {
         if (::dialog.isInitialized && dialog.isShowing) {
+            mainViewModel.loadSales()
             dialog.dismiss()
         }
     }

@@ -10,6 +10,7 @@ import com.example.merahisaab.Utils.DatabaseCopyHelper
 import com.example.merahisaab.Utils.GlobalHelper
 import com.example.merahisaab.dailysale.DailySaleFragment
 import com.example.merahisaab.databinding.ActivityMainBinding
+import com.example.merahisaab.expense.ExpenseFragment
 import com.example.merahisaab.model.Purchase
 import com.example.merahisaab.model.Sales
 import com.example.merahisaab.purchase.PurchaseFragment
@@ -45,6 +46,9 @@ class MainActivity : AppCompatActivity() {
             }
             purchase.setOnClickListener {
                 GlobalHelper.replace(this@MainActivity,fragmentContainer.id, PurchaseFragment())
+            }
+            expense.setOnClickListener {
+                GlobalHelper.replace(this@MainActivity,fragmentContainer.id, ExpenseFragment())
             }
         }
     }

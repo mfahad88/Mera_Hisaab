@@ -86,17 +86,6 @@ class AddPurchaseDialog(private val fragment: Fragment,
                             date = currentDate
                         )
                     )
-                    viewModel.addSale(
-                        Sales(
-                            productId = selectedSales?.id?:0,
-                            quantity = qtyValue.toDouble(),
-                            creditId = null,
-                            date = currentDate,
-                            rate = selectedSales?.salePrice?:0.0,
-                            isCredit = false,
-                            total = qtyValue.toDouble().times(selectedSales?.salePrice?:1.0)
-                        )
-                    )
                     dismiss()
 
                 } else {

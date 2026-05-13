@@ -30,6 +30,11 @@ class StockFragment : Fragment() {
         init()
         setupObserver()
         viewModel.loadStocks()
+
+        binding.btnAdd.setOnClickListener {
+            AddStockDialog(this@StockFragment,viewModel).show()
+        }
+
         return binding.root
     }
 

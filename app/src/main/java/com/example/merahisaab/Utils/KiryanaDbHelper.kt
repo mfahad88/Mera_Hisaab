@@ -214,8 +214,8 @@ class KiryanaDbHelper(context: Context) :
             })
 
             db.execSQL(
-                "UPDATE $TABLE_STOCK SET quantity = quantity + ? WHERE id = ?",
-                arrayOf(p.quantity, p.productId)
+                "UPDATE $TABLE_STOCK SET quantity = quantity + ?, purchase_price=? WHERE id = ?",
+                arrayOf(p.quantity,p.rate, p.productId)
             )
 
             db.setTransactionSuccessful()

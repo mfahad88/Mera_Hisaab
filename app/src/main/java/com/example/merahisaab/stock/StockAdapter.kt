@@ -24,11 +24,7 @@ class StockAdapter : RecyclerView.Adapter<StockAdapter.ItemViewHolder>() {
                 tvUnit.text = item.unit
                 tvSale.text = item.salePrice.toString()
                 tvPurchase.text = item.purchasePrice.toString()
-                if(item.quantity.compareTo(5.0)<=0){
-                    root.setBackgroundColor(Color.RED)
-                }else{
-                    root.setBackgroundColor(Color.WHITE)
-                }
+
             }
         }
     }
@@ -46,6 +42,12 @@ class StockAdapter : RecyclerView.Adapter<StockAdapter.ItemViewHolder>() {
     // Bind ViewHolder
     override fun onBindViewHolder(holder: ItemViewHolder, position: Int) {
         holder.bind(items[position])
+
+        if(items[position].quantity.compareTo(5.0)<=0){
+            holder.itemView.setBackgroundColor(Color.parseColor("#40FF0000"))
+        }else{
+            holder.itemView.setBackgroundColor(Color.WHITE)
+        }
     }
 
     override fun getItemCount(): Int = items.size

@@ -24,7 +24,9 @@ class AddStockDialog(
     fun show() {
         binding = DialogAddStockBinding.inflate(fragment.layoutInflater)
         dialog = Dialog(fragment.requireContext())
-
+        dialog.window?.setSoftInputMode(
+            WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+        )
         val width = (fragment.resources.displayMetrics.widthPixels * 0.5).toInt()
         val height = WindowManager.LayoutParams.WRAP_CONTENT
 

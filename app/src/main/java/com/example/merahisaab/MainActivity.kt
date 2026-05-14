@@ -8,6 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
 import com.example.merahisaab.Utils.DatabaseCopyHelper
 import com.example.merahisaab.Utils.GlobalHelper
+import com.example.merahisaab.credit.CreditFragment
 import com.example.merahisaab.dailysale.DailySaleFragment
 import com.example.merahisaab.databinding.ActivityMainBinding
 import com.example.merahisaab.expense.ExpenseFragment
@@ -49,6 +50,9 @@ class MainActivity : AppCompatActivity() {
             }
             expense.setOnClickListener {
                 GlobalHelper.replace(this@MainActivity,fragmentContainer.id, ExpenseFragment())
+            }
+            credit.setOnClickListener {
+                GlobalHelper.replace(this@MainActivity,fragmentContainer.id, CreditFragment())
             }
         }
     }

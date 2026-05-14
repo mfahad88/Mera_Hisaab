@@ -23,5 +23,8 @@
     <color name="colorPurchase">#8E44AD</color> <!-- Purple for purchases -->
     <color name="colorExpense">#C0392B</color> <!-- Dark red for expenses -->
     <color name="colorProfit">#27AE60</color>
+    <color name="red">#E53935</color>
+
+    <color name="green">#43A047</color>
 
 </resources>

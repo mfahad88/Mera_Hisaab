@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:background="@color/colorBackground"
+    android:orientation="horizontal"
+    android:paddingVertical="4dp"
+    android:weightSum="3"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        tools:text="Fahad"
+        android:id="@+id/tvName"
+        android:textAppearance="@style/tbl_body" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        tools:text="03218256320"
+        android:id="@+id/tvPhone"
+        android:textAppearance="@style/tbl_body" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        tools:text="Plot# 105,Gulshan Block 8"
+        android:id="@+id/tvAddress"
+       android:textAppearance="@style/tbl_body" />
+
+
+
+</LinearLayout>
